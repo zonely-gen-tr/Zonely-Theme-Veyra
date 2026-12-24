@@ -2,11 +2,15 @@
 
 Let wide gameplay images carry the news feed, with amber details and a narrow column for player rankings.
 
-[Download Veyra 5.1.0](https://github.com/zonely-gen-tr/Zonely-Theme-Veyra/releases/download/v5.1.0/Zonely-Veyra-5.1.0-0f713ac18d0feead.zip) · [Release notes](https://github.com/zonely-gen-tr/Zonely-Theme-Veyra/releases/latest) · [Checksums](SHA256SUMS.txt)
+[Download Veyra 5.1.1](https://github.com/zonely-gen-tr/Zonely-Theme-Veyra/releases/download/v5.1.1/Zonely-Veyra-5.1.1-8cfbc5ca71c94f86.zip) · [Release notes](https://github.com/zonely-gen-tr/Zonely-Theme-Veyra/releases/latest) · [Checksums](SHA256SUMS.txt)
+
+## Theme preview
 
 | Light | Dark |
 | --- | --- |
-| ![Veyra in light mode](preview/light.webp) | ![Veyra in dark mode](preview/dark.webp) |
+| ![Veyra in light mode](showcase/Veyra-light.webp) | ![Veyra in dark mode](showcase/Veyra-dark.webp) |
+
+[Open the full light preview](showcase/Veyra-light.webp) · [Open the full dark preview](showcase/Veyra-dark.webp)
 
 ## Use Veyra
 
