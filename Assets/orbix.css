@@ -1,0 +1,1200 @@
+html[data-zonely-theme="Orbix"] {
+    --orbix-font: Poppins, system-ui, sans-serif;
+    --orbix-accent: var(--zonely-theme-accent, var(--primary-400, var(--zl-core-accent, #e5803d)));
+    --orbix-ink: var(--zl-core-text, var(--text-main, #172033));
+    --orbix-muted: color-mix(in srgb,var(--orbix-ink) 72%,var(--orbix-card));
+    --orbix-card: var(--zl-core-card, var(--surface, #fff));
+    --orbix-bg: color-mix(in srgb, #f4f5f9 98%, var(--orbix-accent));
+    --orbix-line: color-mix(in srgb, var(--orbix-ink) 12%, transparent);
+    --orbix-deep: color-mix(in srgb, #0c0c12 90%, var(--orbix-accent));
+    --orbix-glow: color-mix(in srgb, #0c0c12 72%, var(--orbix-accent));
+    --orbix-bright: color-mix(in srgb, var(--orbix-accent) 72%, #fff);
+    --orbix-row: color-mix(in srgb, var(--orbix-card) 95%, var(--orbix-ink));
+    --orbix-action: color-mix(in srgb, var(--orbix-accent) 55%, #111827);
+    --orbix-radius: 14px;
+    --orbix-shadow: 0 8px 26px rgb(11 17 32 / 9%);
+    --bs-body-font-family: var(--orbix-font);
+}
+
+html[data-zonely-theme="Orbix"][data-theme="dark"] {
+    --orbix-bg: var(--zl-core-bg, #13151b);
+    --orbix-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+}
+
+html[data-zonely-theme="Orbix"] body#zonely_body {
+    background: var(--orbix-bg) !important;
+    font-family: var(--orbix-font) !important;
+}
+
+html[data-zonely-theme="Orbix"] body :is(.orbix-hero, .orbix-nav, .orbix-footer, .orbix-home, .orbix-shop, .orbix-auth, .orbix-profile) {
+    font-family: var(--orbix-font) !important;
+}
+
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop :is(.zl-shop-product, .zl-shop-category-panel),
+html[data-zonely-theme="Orbix"] body #zonely_content .orbix-profile :is(.gp-profile-card, .card) {
+    border: 0 !important;
+    border-radius: var(--orbix-radius) !important;
+    background: var(--orbix-card) !important;
+    color: var(--orbix-ink);
+    box-shadow: var(--orbix-shadow) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop .zl-shop-product {
+    font-family: var(--orbix-font) !important;
+    padding: 12px !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop .zl-shop-product__body {
+    border-radius: inherit !important;
+    font-family: inherit !important;
+}
+html[data-zonely-theme="Orbix"] body #zonely_content .orbix-profile .gp-profile-header {
+    background: linear-gradient(120deg, color-mix(in srgb, var(--orbix-accent) 13%, var(--orbix-card)), var(--orbix-card)) !important;
+    border-radius: inherit;
+}
+html[data-zonely-theme="Orbix"] body #zonely_content .orbix-profile .gp-username { overflow-wrap: anywhere; }
+
+.orbix-shell { width: min(1200px, calc(100% - 32px)); margin-inline: auto; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely-hero-header.orbix-hero {
+    position: relative;
+    isolation: isolate;
+    z-index: 30;
+    color: #fff;
+    background:
+        repeating-linear-gradient(45deg,transparent 0 40px,rgb(255 255 255 / 1.6%) 40px 80px),
+        linear-gradient(125deg,var(--orbix-deep),var(--orbix-glow) 54%,var(--orbix-deep)),
+        var(--zn-header-image, none) center / cover;
+}
+.orbix-watermark {
+    position: absolute;
+    inset: 70px 0 0;
+    overflow: hidden;
+    pointer-events: none;
+    text-align: center;
+    font-size: clamp(68px, 13vw, 190px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -.08em;
+    color: rgb(255 255 255 / 4%);
+    white-space: nowrap;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header.orbix-nav {
+    position: relative !important;
+    display: block !important;
+    padding: 0 0 38px !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    z-index: 2;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+}
+html[data-zonely-theme="Orbix"] #zonely_header.orbix-nav::after { content: none !important; }
+.orbix-topbar {
+    background: color-mix(in srgb, var(--orbix-deep) 89%, #050508);
+    border-bottom: 1px solid rgb(255 255 255 / 8%);
+}
+.orbix-topbar-inner {
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.orbix-account-actions {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header :is(.nav-icon,.mobile-menu-toggle) {
+    width: auto !important;
+    min-width: 36px;
+    height: 36px !important;
+    padding-inline: 9px !important;
+    border-radius: 6px !important;
+    color: #fff !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .orbix-cart .cartCreate {
+    display: inline-flex !important;
+    gap: 8px;
+    align-items: center;
+    background: var(--orbix-bright) !important;
+    border: 0 !important;
+    color: #221a10 !important;
+    box-shadow: none !important;
+}
+.orbix-cart-label,.orbix-auth-label { font-size: 13px; font-weight: 800; white-space: nowrap; }
+html[data-zonely-theme="Orbix"] #zonely_header #shopping-cart-symbol.orbix-cart-count {
+    display: inline-grid !important;
+    place-items: center;
+    position: static !important;
+    min-width: 20px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 4px;
+    background: rgb(33 25 14 / 14%) !important;
+    color: #201a10 !important;
+    font-size: 11px;
+    font-weight: 850;
+}
+.orbix-cart-count:empty::before { content: "0"; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header #loginButtonRegister {
+    background: #fff !important;
+    color: var(--orbix-action) !important;
+    gap: 7px;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header #loginButtonHeader { gap: 7px; }
+.orbix-mobile-brand { display: none; }
+
+.orbix-floating-banner {
+    position: relative;
+    min-height: 110px;
+    margin: 24px 0 28px;
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    color: #fff;
+    background: linear-gradient(115deg,color-mix(in srgb,var(--orbix-glow) 86%,var(--orbix-bright)),var(--orbix-deep));
+    border: 1px solid color-mix(in srgb,var(--orbix-accent) 28%,transparent);
+    border-bottom: 4px solid color-mix(in srgb,var(--orbix-accent) 75%,var(--orbix-deep));
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 18%);
+}
+.orbix-brand-cluster { display: flex; align-items: center; gap: clamp(24px,3vw,40px); min-width: 0; }
+.orbix-main-logo { display: block; flex: 0 0 auto; }
+.orbix-main-logo img { width: 185px; height: 72px; object-fit: contain; }
+.orbix-ip-area {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    border: 0;
+    padding: 6px 0;
+    background: transparent;
+    color: #fff;
+    text-align: start;
+}
+.orbix-ip-area svg { color: var(--orbix-bright); width: 23px; height: 23px; flex: 0 0 auto; }
+.orbix-ip-info strong { display: block; font-size: 18px; font-weight: 850; text-transform: uppercase; overflow-wrap: anywhere; }
+.orbix-ip-info small { display: block; font-size: 12px; font-weight: 800; }
+.orbix-header-socials { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 15px; }
+.orbix-header-socials:empty { display: none; }
+.orbix-header-socials a { display: grid; place-items: center; min-width: 28px; min-height: 36px; color: #fff; font-size: 22px; }
+.orbix-header-socials svg { width: 23px; height: 23px; }
+.orbix-header-socials a:hover,.orbix-header-socials a:focus-visible { color: var(--orbix-bright); }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header #mobileNavbarMenu.orbix-menu {
+    justify-content: center !important;
+    align-items: stretch;
+    gap: clamp(5px, 2vw, 24px);
+    min-height: 44px;
+    overflow: visible;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .zn-nav-link {
+    position: relative;
+    min-height: 44px;
+    height: auto;
+    padding: 8px clamp(8px, .85vw, 13px) !important;
+    color: rgb(255 255 255 / 82%) !important;
+    background: transparent !important;
+    border-radius: 4px;
+    font-size: 14px !important;
+    font-weight: 850;
+    text-transform: uppercase;
+    letter-spacing: .005em;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .zn-nav-link:is(.active,:hover,:focus-visible) {
+    color: var(--orbix-bright) !important;
+}
+#zonely_header.orbix-nav .zn-nav-link.active::after {
+    content: "";
+    position: absolute;
+    inset: auto 12px 0;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--orbix-bright);
+}
+
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-home {
+    padding: 30px 0 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content:has(.orbix-home) { margin-block-start: 0 !important; padding-inline: 0 !important; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-home > .container-xxl {
+    width: min(1200px, calc(100% - 32px)) !important;
+    max-width: none !important;
+    margin-inline: auto;
+    padding: 0 !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-home .zn-content-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.85fr) minmax(310px, 1fr) !important;
+    align-items: start;
+    gap: 32px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.orbix-home .zn-content-column,.orbix-sidebar { min-width: 0; }
+.orbix-sidebar { display: grid; gap: 27px; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-home::before,
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-carousel::before { display: none !important; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-carousel { margin: 0 0 24px !important; padding: 0 !important; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-carousel .zn-slider {
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    box-shadow: var(--orbix-shadow) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-carousel .zn-slide {
+    height: 390px !important;
+    min-height: 0 !important;
+    isolation: isolate;
+    align-items: flex-end !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-carousel .zn-slide::before { content: none !important; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-carousel .zn-slide-bg { z-index: -2 !important; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-carousel .zn-slide::after {
+    z-index: -1 !important;
+    background: linear-gradient(90deg,rgb(12 10 8 / 81%),rgb(12 10 8 / 24%)),linear-gradient(0deg,rgb(12 10 8 / 63%),transparent 65%) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-carousel .zn-slide-content {
+    position: relative !important;
+    width: 100%;
+    max-width: 690px;
+    padding: 0 28px 56px 34px !important;
+    color: #fff;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-carousel .zn-slide-title {
+    margin: 8px 0 12px !important;
+    color: #fff !important;
+    font-weight: 850 !important;
+    font-size: clamp(29px,3.6vw,47px) !important;
+    letter-spacing: -.048em;
+    line-height: 1.1;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-carousel .zn-slide-text {
+    color: #f0ece9 !important;
+    font-size: 14px !important;
+    line-height: 1.55;
+    max-width: 590px;
+}
+.orbix-slide-date { color: var(--orbix-bright); margin: 0; font-size: 12px; font-weight: 850; letter-spacing: .075em; text-transform: uppercase; }
+.orbix-slide-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 17px;
+    min-height: 42px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    color: #1b1610 !important;
+    background: var(--orbix-bright);
+    font-weight: 850;
+    font-size: 12px;
+}
+.orbix-slide-link:hover { background: color-mix(in srgb,var(--orbix-bright),#fff 25%); }
+.orbix-slide-link svg,.orbix-news-meta svg { width: 14px; height: 14px; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-carousel :is(.carousel-control-prev,.carousel-control-next) {
+    display: grid !important;
+    place-items: center;
+    position: absolute !important;
+    inset-block: auto 16px !important;
+    width: 38px !important;
+    height: 38px !important;
+    transform: none !important;
+    color: #fff !important;
+    background: rgb(8 10 14 / 60%) !important;
+    border: 1px solid rgb(255 255 255 / 25%);
+    border-radius: 8px;
+    opacity: 1;
+    z-index: 4;
+}
+.orbix-carousel .carousel-control-prev { inset-inline: auto 63px !important; }
+.orbix-carousel .carousel-control-next { inset-inline: auto 16px !important; }
+
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-home .announcement-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 24px !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-home .announcement-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 37%) minmax(0, 1fr);
+    min-height: 238px;
+    overflow: hidden;
+    border: 0 !important;
+    border-radius: 9px !important;
+    background: var(--orbix-card) !important;
+    box-shadow: var(--orbix-shadow) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-home .announcement-card .announcement-image {
+    display: block !important;
+    position: relative;
+    height: 100% !important;
+    min-height: 0 !important;
+    aspect-ratio: auto;
+    max-height: none !important;
+    border-radius: 0 !important;
+}
+html[data-zonely-theme="Orbix"] #zonely_content .orbix-home .announcement-image img { width: 100% !important; height: 100% !important; max-height: none !important; object-fit: cover !important; }
+.orbix-home .announcement-badge { inset: 15px 15px auto auto !important; }
+.orbix-date-badge {
+    position: absolute;
+    z-index: 2;
+    inset: 15px auto auto 15px;
+    min-width: 53px;
+    overflow: hidden;
+    display: grid;
+    text-align: center;
+    border-radius: 7px;
+    color: #172033;
+    background: #fff;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 16%);
+}
+.orbix-date-badge span { padding: 2px 7px; font-size: 11px; font-weight: 850; text-transform: uppercase; background: var(--orbix-bright); }
+.orbix-date-badge strong { padding: 2px 6px 4px; font-size: 20px; font-weight: 800; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-home .announcement-body {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(16px,2.1vw,26px) !important;
+    background: transparent !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-home .announcement-title {
+    color: var(--orbix-ink) !important;
+    font-size: clamp(19px, 2vw, 23px) !important;
+    font-weight: 850 !important;
+    margin: 0 0 11px;
+    line-height: 1.2;
+    letter-spacing: -.03em;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-home .announcement-text { color: var(--orbix-muted) !important; font-size: 14px !important; }
+.orbix-news-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 16px; margin-top: auto; }
+.orbix-news-meta { display: flex; align-items: center; gap: 12px; color: var(--orbix-muted); font-weight: 700; }
+.orbix-news-meta span { display: inline-flex; align-items: center; gap: 5px; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-home .orbix-news-footer .btn.btn-zonely {
+    color: var(--orbix-ink) !important;
+    background: var(--orbix-card) !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    padding: 9px 14px !important;
+}
+
+.orbix-discord-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 237px;
+    gap: 10px;
+    padding: 24px;
+    border-radius: 9px;
+    background: linear-gradient(135deg,#5865f2,#4b50b8);
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 12px 30px rgb(49 57 155 / 15%);
+}
+.orbix-discord-mark { width: 44px; height: 44px; }
+.orbix-discord-card h2 { color: #fff; font-size: 19px; font-weight: 850; margin: 10px 0 0; }
+.orbix-discord-online { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 750; margin: 0; }
+.orbix-discord-online::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #33d481; }
+.orbix-discord-card a { width: 100%; margin-top: 8px; padding: 11px 12px; border-radius: 8px; background: #fff; color: #343aa1; font-weight: 850; }
+.orbix-discord-card a:hover { background: #eef0ff; }
+.orbix-rank-card { overflow: hidden; border-radius: 9px; border: 0; background: var(--orbix-card); box-shadow: var(--orbix-shadow); }
+.orbix-rank-head {
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    color: #211b11;
+    background: linear-gradient(120deg,var(--orbix-bright),color-mix(in srgb,var(--orbix-bright) 85%,#fff));
+}
+.orbix-rank-head h3 { margin: 0; color: inherit; font-size: 15px; font-weight: 850; }
+.orbix-rank-head svg { width: 17px; height: 17px; flex: 0 0 auto; }
+.orbix-rank-list { list-style: none; counter-reset: orbix-rank; margin: 0; padding: 19px; display: grid; gap: 9px; }
+.orbix-rank-row {
+    counter-increment: orbix-rank;
+    min-height: 73px;
+    padding: 10px 13px;
+    display: grid;
+    grid-template-columns: 24px 38px minmax(0, 1fr);
+    align-items: center;
+    gap: 11px;
+    border: 0;
+    border-inline-start: 4px solid var(--orbix-line);
+    border-radius: 8px;
+    background: var(--orbix-row);
+}
+.orbix-rank-row:first-child { border-inline-start-color: var(--orbix-accent); background: color-mix(in srgb,var(--orbix-row) 93%,var(--orbix-accent)); }
+.orbix-rank-row:nth-child(2) { border-inline-start-color: #9baabb; }
+.orbix-rank-row:nth-child(3) { border-inline-start-color: #b77b53; }
+.orbix-rank-number { color: var(--orbix-muted); font-size: 20px; font-weight: 850; text-align: center; }
+.orbix-rank-number:empty::before { content: counter(orbix-rank); }
+.orbix-rank-avatar { width: 38px; height: 38px; object-fit: cover; border-radius: 6px; image-rendering: pixelated; }
+.orbix-rank-info { display: grid; justify-items: end; gap: 4px; min-width: 0; text-align: end; }
+.orbix-rank-user,.orbix-rank-user a { color: var(--orbix-ink) !important; font-weight: 800; overflow-wrap: anywhere; }
+.orbix-rank-value {
+    padding: 2px 7px;
+    border: 0;
+    border-radius: 5px;
+    background: var(--orbix-card);
+    color: var(--orbix-ink);
+    font-size: 12px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+.orbix-empty { padding: 19px; color: var(--orbix-muted); }
+
+html[data-zonely-theme="Orbix"] body#zonely_body #footer.orbix-footer {
+    margin: 0 !important;
+    padding: 42px 0 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    color: var(--orbix-ink) !important;
+}
+
+@media (min-width: 992px) {
+    html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header #mobileNavbarMenu.orbix-menu { display: flex !important; }
+    html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header #mobileMenuToggle { display: none !important; }
+}
+@media (max-width: 991.98px) {
+    html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header #mobileMenuToggle { display: inline-flex !important; order: -1 !important; }
+    .orbix-topbar-inner { gap: 5px; min-height: 55px; }
+    .orbix-mobile-brand { display: block; margin-inline: auto; min-width: 0; }
+    .orbix-mobile-brand img { width: min(112px,25vw); height: 36px; object-fit: contain; }
+    .orbix-cart { order: 3; }
+    .orbix-account-actions { gap: 4px; }
+    .orbix-auth-label,.orbix-cart-label { display: none; }
+    html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header #mobileNavbarMenu.orbix-menu:is(.show,.collapsing) {
+        position: relative !important;
+        inset: auto !important;
+        margin: 0 !important;
+        padding: 8px !important;
+        background: var(--orbix-deep) !important;
+        border-radius: 8px;
+    }
+}
+@media (max-width: 767px) {
+    .orbix-floating-banner { min-height: 224px; flex-direction: column; justify-content: center; gap: 13px; padding: 14px 12px; margin-bottom: 0; }
+    .orbix-brand-cluster { flex-direction: column; gap: 6px; }
+    .orbix-ip-area { text-align: center; gap: 9px; }
+    .orbix-main-logo img { height: 64px; }
+    .orbix-header-socials { gap: 10px; }
+    html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-home .zn-content-grid { grid-template-columns: minmax(0,1fr) !important; gap: 26px !important; }
+    html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-carousel .zn-slide { height: 400px !important; }
+    html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-carousel .zn-slide-content { padding: 0 20px 60px !important; }
+    html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-home .announcement-card { grid-template-columns: 1fr; }
+    html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-home .announcement-card .announcement-image { aspect-ratio: 16 / 9; height: auto !important; }
+}
+
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .pages-mega .mega-menu {
+    width: min(550px, calc(100vw - 36px));
+    max-width: 100%;
+    padding: 13px !important;
+    border: 0 !important;
+    border-radius: 14px !important;
+    background: var(--orbix-card) !important;
+    color: var(--orbix-ink) !important;
+    box-shadow: 0 20px 50px rgb(0 0 0 / 25%) !important;
+}
+@media (min-width: 992px) {
+    html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .pages-mega .mega-menu {
+        max-width: calc(100vw - 36px);
+    }
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .mega-menu-title {
+    padding: 11px 13px !important;
+    border: 0 !important;
+    border-radius: 8px;
+    background: var(--orbix-bright) !important;
+    color: #211b11 !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .mega-menu-title :is(strong,svg) { color: inherit !important; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .mega-grid { padding: 9px 0 0 !important; gap: 6px; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .mega-link {
+    border: 0 !important;
+    border-radius: 8px !important;
+    padding: 8px !important;
+    color: var(--orbix-ink) !important;
+    box-shadow: none !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .mega-link:hover,
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .mega-link:focus-visible {
+    background: color-mix(in srgb,var(--orbix-card) 88%,var(--orbix-accent)) !important;
+    transform: none !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .mega-link :is(strong,small) { overflow-wrap: anywhere; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .mega-link strong { color: var(--orbix-ink) !important; font-weight: 800; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .mega-link small { color: var(--orbix-muted) !important; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .mega-icon {
+    color: var(--orbix-ink) !important;
+    background: color-mix(in srgb,var(--orbix-card) 82%,var(--orbix-accent)) !important;
+    border: 0 !important;
+    border-radius: 7px;
+}
+.orbix-header-socials .orbix-social-twitter svg { display: none; }
+.orbix-header-socials .orbix-social-twitter::before { content: "𝕏"; font: 700 24px/1 system-ui, sans-serif; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .orbix-cart .cartCreate:hover {
+    background: color-mix(in srgb,var(--orbix-bright) 84%,#fff) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #footer.orbix-footer::before,
+html[data-zonely-theme="Orbix"] body#zonely_body #footer.orbix-footer::after,
+html[data-zonely-theme="Orbix"] body#zonely_body #footer.orbix-footer .orbix-community::before { content: none !important; display: none !important; }
+html[data-zonely-theme="Orbix"] body#zonely_body #footer.orbix-footer :is(.footer-pill,.social-link,.footer-preferences select,.footer-preferences button,.select2-selection,.software-badge,.software-version,.zn-cookie-settings-link) {
+    border: 0 !important;
+    box-shadow: none !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #footer.orbix-footer :is(.footer-pill,.social-link) {
+    background: var(--orbix-row) !important;
+    color: var(--orbix-ink) !important;
+}
+
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-auth.zn-auth-layout {
+    display: grid !important;
+    align-items: center;
+    justify-items: center;
+    min-height: 100dvh !important;
+    padding: 76px 20px 36px !important;
+    background:
+        radial-gradient(ellipse at 13% 10%,color-mix(in srgb,var(--orbix-accent) 14%,transparent),transparent 55%),
+        var(--orbix-bg) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-auth .zn-auth-back {
+    background: var(--orbix-card) !important;
+    color: var(--orbix-ink) !important;
+    border: 0 !important;
+    box-shadow: var(--orbix-shadow) !important;
+}
+.orbix-entry-shell {
+    width: min(1120px,100%);
+    min-height: min(660px,calc(100dvh - 112px));
+    display: grid;
+    grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--orbix-card);
+    box-shadow: 0 25px 75px rgb(0 0 0 / 16%);
+}
+.orbix-entry-shell:not(:has(.zn-auth-backdrop)) { grid-template-columns: minmax(0,1fr); width: min(600px,100%); }
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-entry-shell > .zn-auth-backdrop {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    grid-area: 1/1;
+    border: 0 !important;
+    background: var(--orbix-deep) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-entry-shell .zn-auth-bg-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    opacity: 1 !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-entry-shell .zn-auth-bg-overlay {
+    background: linear-gradient(155deg,rgb(15 18 32 / 12%),color-mix(in srgb,var(--orbix-deep) 68%,transparent)) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-entry-shell > .zn-auth-stage {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0;
+    min-height: 0 !important;
+    margin: 0 !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+    padding: clamp(26px,4vw,60px) !important;
+    gap: 16px;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-entry-shell .zn-auth-logo {
+    align-self: flex-end;
+    margin: 0 !important;
+    justify-content: flex-end !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-entry-shell .zn-auth-logo img {
+    width: 142px !important;
+    height: 44px !important;
+    object-fit: contain;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-entry-shell .zn-auth-card {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-entry-shell .zn-auth-card::before { content: none !important; }
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-entry-shell :is(.zn-auth-title,.zn-auth-subtitle,.zn-auth-subtitle p) {
+    text-align: start !important;
+    font-family: var(--orbix-font) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-entry-shell .zn-auth-title {
+    margin: 0 0 12px !important;
+    color: var(--orbix-ink) !important;
+    font-size: clamp(24px,3.25vw,44px) !important;
+    font-weight: 850;
+    line-height: 1.1;
+    letter-spacing: -.055em;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-entry-shell :is(.zn-auth-subtitle,.zn-auth-subtitle p,.zn-auth-powered) { color: var(--orbix-muted) !important; }
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-entry-shell :is(form,label,input,button) { font-family: var(--orbix-font) !important; }
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-entry-shell :is(.form-control,.form-select) {
+    color: var(--orbix-ink) !important;
+    background: var(--orbix-row) !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-entry-shell :is(#loginButton,#registerButton,#sendEmails,#recoveruserslist) {
+    background: var(--orbix-bright) !important;
+    color: #211b11 !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-entry-shell .zn-auth-powered { align-self: flex-end; margin: 0 !important; white-space: nowrap; }
+@media (max-width: 767px) {
+    html[data-zonely-theme="Orbix"] body#zonely_body .orbix-auth.zn-auth-layout { padding: 69px 14px 22px !important; }
+    .orbix-entry-shell { grid-template-columns: minmax(0,1fr); min-height: 0; max-width: 590px; }
+    html[data-zonely-theme="Orbix"] body#zonely_body .orbix-entry-shell > .zn-auth-backdrop { display: none !important; }
+    html[data-zonely-theme="Orbix"] body#zonely_body .orbix-entry-shell > .zn-auth-stage { padding: 23px 19px !important; }
+}
+
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop {
+    width: min(1200px,100%) !important;
+    margin-inline: auto !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop :is(.zl-shop-category,.zl-shop-filter-panel,.zl-shop-goal-card) {
+    border: 0 !important;
+    border-radius: var(--orbix-radius) !important;
+    background: var(--orbix-card) !important;
+    box-shadow: var(--orbix-shadow) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop .zl-shop-category-panel .card-header {
+    background: var(--orbix-bright) !important;
+    color: #211b11 !important;
+    border: 0 !important;
+    font-weight: 850;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop :is(.zl-catmenu__link,.cat-title) {
+    border: 0 !important;
+    color: var(--orbix-ink) !important;
+    background: var(--orbix-row) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop .zl-shop-card-title { color: var(--orbix-ink) !important; font-weight: 850 !important; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop .zonely-shop-card-action-buy {
+    background: var(--orbix-bright) !important;
+    color: #211b11 !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop .zonely-shop-card-action-cart {
+    background: var(--orbix-row) !important;
+    color: var(--orbix-ink) !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-broadcast {
+    width: min(1200px,100%) !important;
+    margin-inline: auto !important;
+    padding-inline: 0 !important;
+    color: var(--orbix-ink);
+    font-family: var(--orbix-font) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-broadcast :is(.orbix-article-section,.zn-broadcast-related-card) {
+    background: var(--orbix-card) !important;
+    color: var(--orbix-ink) !important;
+    border: 0 !important;
+    box-shadow: var(--orbix-shadow) !important;
+}
+html[data-zonely-theme="Orbix"] #zonely_content .orbix-broadcast .zn-broadcast-rich-content { font-size: 15px; line-height: 1.75; }
+html[data-zonely-theme="Orbix"] #zonely_content .orbix-broadcast button[name="insertbroadcastscomments"] {
+    background: var(--orbix-bright) !important;
+    color: #211b11 !important;
+    border: 0 !important;
+}
+
+html[data-zonely-theme="Orbix"][data-theme="dark"] body#zonely_body #zonely_content :is(.card,.btn,.orbix-rank-row,.orbix-rank-value,.carousel-control-prev,.carousel-control-next) {
+    border: 0 !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body :is(.orbix-nav,.orbix-footer,.orbix-auth,.orbix-shop,.orbix-broadcast) :is(a,button,input,select):focus-visible {
+    outline: 2px solid var(--orbix-accent) !important;
+    outline-offset: 3px;
+}
+
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .orbix-cart .cartCreate :is(svg,.orbix-cart-label) {
+    color: #221a10 !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header button.pages-trigger { border: 0 !important; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .orbix-mega-open > .mega-menu {
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+@media (max-width: 991.98px) {
+    html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .pages-mega > .mega-menu {
+        display: none !important;
+        position: static !important;
+        transform: none !important;
+        width: 100%;
+        margin-block: 0 8px;
+    }
+    html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .orbix-mega-open > .mega-menu { display: block !important; }
+    html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .mega-menu .mega-grid { grid-template-columns: minmax(0,1fr) !important; }
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop .znx-products-grid:has(> .zl-shop-product-column) {
+    grid-template-columns: repeat(auto-fill,minmax(min(100%,225px),1fr)) !important;
+    gap: 19px !important;
+    margin-inline: 0 !important;
+    align-items: stretch !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop .znx-products-grid > .zl-shop-product-column {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop .znx-products-grid > .zl-shop-product-column .zl-shop-product {
+    height: 100%;
+    max-width: none !important;
+}
+
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-profile :is(.gp-profile-card,.gp-profile-meta,.gp-user-info),
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-broadcast :is(.orbix-article-hero,.orbix-article-meta,.orbix-article-section,.zn-broadcast-rich-content,.zn-broadcast-related-section) {
+    font-family: var(--orbix-font) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-entry-shell .zn-auth-card a.text-info {
+    color: color-mix(in srgb,var(--orbix-ink) 60%,var(--orbix-accent)) !important;
+}
+@media (max-width: 991.98px) {
+    html[data-zonely-theme="Orbix"] body#zonely_body #zonely_header .pages-mega > .mega-menu {
+        max-height: min(60dvh, 520px);
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+    }
+}
+
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .announcement-pagination-wrap[hidden] { display: none !important; }
+html[data-zonely-theme="Orbix"] body#zonely_body #footer.orbix-footer .community-user {
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-shop .znx-products-grid > .zl-shop-product-column > .symbol,
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-shop .zl-shop-product-column .zl-shop-product__body {
+    display: flex !important;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100%;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-shop .zl-shop-product-column .zl-shop-product__body > .d-flex.flex-column {
+    flex: 1 1 auto;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-shop .zl-shop-product-column .zonely-shop-card-actions {
+    margin-top: auto !important;
+    padding-top: 10px;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-shop :is(.zl-shop-card-title,.zonely-shop-card-action-label) {
+    overflow-wrap: anywhere;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-shop .zl-shop-product-column .zl-shop-card-title + span {
+    color: var(--orbix-muted) !important;
+}
+
+html[data-zonely-theme="Orbix"] body#zonely_body :is(.orbix-shop,.zonely-product-page,.zonely-shop-modal) .zonely-shop-quantity {
+    width: max-content;
+    max-width: 100%;
+    overflow: hidden;
+    border: 0 !important;
+    border-radius: 8px;
+    background: var(--orbix-row) !important;
+    box-shadow: none !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body :is(.orbix-shop,.zonely-product-page,.zonely-shop-modal) :is(.zonely-shop-quantity-minus,.zonely-shop-quantity-input,.zonely-shop-quantity-plus) {
+    border: 0 !important;
+    color: var(--orbix-ink) !important;
+    box-shadow: none !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body :is(.orbix-shop,.zonely-product-page,.zonely-shop-modal) :is(.zonely-shop-quantity-minus,.zonely-shop-quantity-input) {
+    background: var(--orbix-row) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body :is(.orbix-shop,.zonely-product-page,.zonely-shop-modal) .zonely-shop-quantity-plus {
+    background: var(--orbix-bright) !important;
+    color: #211b11 !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body :is(.orbix-shop,.zonely-product-page,.zonely-shop-modal) :is(.badge-light-success,.stock-badge,.zonely-shop-stock,.zonely-shop-quantity-stock.is-available) {
+    background: color-mix(in srgb,var(--orbix-card) 86%,#33b286) !important;
+    color: #16624a !important;
+    border: 0 !important;
+}
+html[data-zonely-theme="Orbix"][data-theme="dark"] body#zonely_body :is(.orbix-shop,.zonely-product-page,.zonely-shop-modal) :is(.badge-light-success,.stock-badge,.zonely-shop-stock,.zonely-shop-quantity-stock.is-available) {
+    color: #81e9c2 !important;
+}
+
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop .zonely-shop-comparison-row {
+    grid-column: 1 / -1 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    margin-inline: 0 !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-shop .zonely-shop-comparison-row .znx-products-grid {
+    display: block !important;
+    margin-inline: 0 !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-shop .zonely-shop-comparison-scroll,
+html[data-zonely-theme="Orbix"] body#zonely_body .zonely-shop-modal .zonely-shop-unified-comparison-scroll {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: var(--orbix-row) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-shop :is(.zonely-shop-variant-heading,.zonely-shop-comparison-cell) {
+    background: var(--orbix-row) !important;
+    color: var(--orbix-ink) !important;
+}
+
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .zonely-product-page {
+    width: min(1200px,100%) !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+    color: var(--orbix-ink) !important;
+    font-family: var(--orbix-font) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .zonely-product-page .zonely-product-page-back {
+    color: var(--orbix-ink) !important;
+    background: var(--orbix-row) !important;
+    border: 0 !important;
+    border-radius: 8px;
+    box-shadow: none !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .zonely-shop-modal.zonely-shop-swal-card {
+    --zl-shop-bg: var(--orbix-card);
+    --zl-shop-soft: var(--orbix-row);
+    --zl-shop-line: transparent;
+    --zl-shop-text: var(--orbix-ink);
+    --zl-shop-muted: var(--orbix-muted);
+    color: var(--orbix-ink) !important;
+    max-width: 100% !important;
+    min-width: 0;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .zonely-shop-modal .zonely-shop-swal-scroll {
+    padding: clamp(16px,2.5vw,28px) !important;
+    background: var(--orbix-card) !important;
+    border: 0 !important;
+    border-radius: 14px;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .zonely-shop-modal :is(.zonely-shop-unified-comparison,.zonely-shop-section) {
+    background: var(--orbix-row) !important;
+    color: var(--orbix-ink) !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .zonely-shop-modal :is(.zonely-shop-product-title,.zonely-shop-unified-variant-title,.zonely-shop-unified-feature-name,.zonely-shop-unified-feature-value) {
+    color: var(--orbix-ink) !important;
+    overflow-wrap: anywhere;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .zonely-shop-modal :is(.zonely-shop-card-action,.zonely-shop-add-to-cart) {
+    background: var(--orbix-row) !important;
+    color: var(--orbix-ink) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body .zonely-shop-modal :is(.zonely-shop-card-action-buy,.zonely-shop-buy-button,.zonely-shop-unified-variant-view) {
+    background: var(--orbix-bright) !important;
+    color: #211b11 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-zonely-theme="Orbix"] body#zonely_body #drawer_carts_view {
+    --zc-bg: var(--orbix-card);
+    --zc-text: var(--orbix-ink);
+    --zc-muted: var(--orbix-muted);
+    --zc-panel: var(--orbix-row);
+    --zc-field: var(--orbix-row);
+    --zc-border: transparent;
+    --zc-divider: transparent;
+    background: var(--orbix-card) !important;
+    color: var(--orbix-ink) !important;
+    font-family: var(--orbix-font) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #drawer_carts_view :is(.zc-head,.zc-footer,.zc-empty,.zc-box,.zc-item,.zc-close) {
+    background: var(--orbix-row) !important;
+    color: var(--orbix-ink) !important;
+    border: 0 !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #drawer_carts_view :is(.zc-empty a,.zc-count) {
+    background: var(--orbix-bright) !important;
+    color: #211b11 !important;
+    border: 0 !important;
+}
+
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop .zl-shop-product-column > .symbol,
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop .zl-shop-product-column .zl-shop-product {
+    height: 100% !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop .zl-catmenu__link:is(.active,.is-active,[aria-current="page"]) {
+    background: color-mix(in srgb,var(--orbix-row) 80%,var(--orbix-accent)) !important;
+}
+
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .zonely-product-page .zonely-shop-product-overview {
+    grid-template-columns: minmax(135px,220px) minmax(0,1fr);
+    align-items: center;
+    gap: clamp(15px,3vw,32px);
+    padding: clamp(16px,2.6vw,26px);
+    background: var(--orbix-card) !important;
+    border: 0 !important;
+    border-radius: 14px;
+    box-shadow: var(--orbix-shadow);
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .zonely-product-page .zonely-shop-product-media {
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0;
+    min-height: clamp(120px,16vw,190px) !important;
+    border-radius: 10px !important;
+    background: color-mix(in srgb,var(--orbix-row) 90%,var(--orbix-accent)) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .zonely-product-page .zonely-shop-product-media img {
+    max-width: 100%;
+    max-height: 178px !important;
+    object-fit: contain;
+    object-position: center !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .zonely-product-page .zonely-shop-product-title {
+    border: 0 !important;
+    box-shadow: none !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .zonely-product-page .zonely-shop-product-title::after { content: none !important; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .zonely-product-page :is(.zonely-shop-purchase-panel,.zonely-shop-unified-comparison) {
+    padding: clamp(15px,2vw,22px) !important;
+    background: var(--orbix-card) !important;
+    border: 0 !important;
+    border-radius: 14px !important;
+    box-shadow: var(--orbix-shadow) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .zonely-product-page .zonely-shop-purchase-panel :is(.zonely-shop-price-total,.zonely-shop-quantity-before-actions) {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .zonely-product-page .zonely-shop-price-total {
+    padding-inline: 0 !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .zonely-product-page .zonely-shop-price-row {
+    border-bottom: 0 !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .zonely-product-page .zonely-shop-total-old {
+    color: var(--orbix-muted) !important;
+    text-decoration: line-through !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .zonely-product-page .zonely-shop-coupon-control input {
+    background: var(--orbix-row) !important;
+    color: var(--orbix-ink) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .zonely-product-page :is(.zonely-shop-price-total strong,.zonely-shop-cart-button) { color: var(--orbix-ink) !important; }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .zonely-product-page :is(.zonely-shop-cart-button,.zonely-shop-coupon-control button) {
+    border: 0 !important;
+    box-shadow: none !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .zonely-product-page .zonely-shop-coupon-control button {
+    background: var(--orbix-bright) !important;
+    color: #211b11 !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body :is(.zonely-product-page,#drawer_carts_view) :is(a,button,input):focus-visible {
+    outline: 2px solid var(--orbix-accent) !important;
+    outline-offset: 2px;
+}
+@media (max-width: 575px) {
+    html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .zonely-product-page .zonely-shop-product-overview {
+        grid-template-columns: minmax(0,1fr);
+    }
+}
+
+.orbix-play-mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 9px;
+    background: var(--orbix-bright);
+    color: #211b11;
+}
+.orbix-ip-area .orbix-play-mark svg {
+    color: inherit;
+    width: 16px;
+    height: 16px;
+    margin-inline-start: 2px;
+    fill: currentColor;
+}
+.orbix-ip-area:hover .orbix-play-mark { background: color-mix(in srgb,var(--orbix-bright) 80%,#fff); }
+
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop .orbix-shop-overview,
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop > .zl-shop-v2:has(> .orbix-shop-category-nav) {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    align-items: start !important;
+    gap: 22px !important;
+    width: 100% !important;
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop .orbix-shop-overview > *,
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop > .zl-shop-v2:has(> .orbix-shop-category-nav) > :is(.col-xl-9,.orbix-shop-category-nav) {
+    grid-column: 1 / -1;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    padding-inline: 0 !important;
+    margin: 0 !important;
+}
+.orbix-shop-goals { display: grid; gap: 12px; }
+html[data-zonely-theme="Orbix"] body#zonely_body .orbix-shop-goals .orbix-goal-layout {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(170px,1fr) auto;
+    gap: clamp(16px,2.8vw,34px);
+    align-items: center;
+    padding: clamp(16px,2.6vw,27px) !important;
+}
+.orbix-goal-info { min-width: 0; }
+html[data-zonely-theme="Orbix"] .orbix-goal-info .zl-shop-goal-title {
+    color: var(--orbix-ink) !important;
+    font-size: clamp(17px,2vw,21px) !important;
+    font-weight: 850;
+    overflow-wrap: anywhere;
+}
+html[data-zonely-theme="Orbix"] .orbix-goal-info .zl-shop-goal-description { color: var(--orbix-muted) !important; }
+.orbix-goal-meter { min-width: 0; }
+.orbix-goal-progress-label { display: flex; justify-content: space-between; gap: 14px; color: var(--orbix-ink); font-size: 12px; font-weight: 750; }
+.orbix-goal-meter progress {
+    width: 100%;
+    height: 9px;
+    display: block;
+    margin-top: 7px;
+    border: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--orbix-row);
+    color: var(--orbix-accent);
+    appearance: none;
+}
+.orbix-goal-meter progress::-webkit-progress-bar { background: var(--orbix-row); }
+.orbix-goal-meter progress::-webkit-progress-value { background: var(--orbix-accent); }
+.orbix-goal-meter progress::-moz-progress-bar { background: var(--orbix-accent); }
+html[data-zonely-theme="Orbix"] .orbix-goal-layout .zl-shop-goal-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+html[data-zonely-theme="Orbix"] .orbix-goal-layout .zl-shop-goal-values span { color: var(--orbix-muted) !important; }
+html[data-zonely-theme="Orbix"] .orbix-goal-layout .zl-shop-goal-values strong { color: var(--orbix-ink) !important; white-space: nowrap; }
+
+.orbix-shop-category-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop-category-links .orbix-cat-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 9px 14px !important;
+    border: 0 !important;
+    border-radius: 8px;
+    box-shadow: none !important;
+    color: var(--orbix-ink) !important;
+    background: var(--orbix-row) !important;
+    font-weight: 760;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop-category-links .orbix-cat-link[data-orbix-current="is-active"] {
+    color: #211b11 !important;
+    background: var(--orbix-bright) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop-category-links .orbix-cat-link:hover:not([data-orbix-current="is-active"]) {
+    background: color-mix(in srgb,var(--orbix-row) 86%,var(--orbix-accent)) !important;
+}
+.orbix-shop-category-links svg { width: 16px; height: 16px; flex: 0 0 16px; }
+
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop :is(.zl-shop-category-grid,.znx-products-grid:has(> .orbix-category-tile)) {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)) !important;
+    gap: 16px !important;
+    min-width: 0;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop :is(.zl-shop-category-grid,.znx-products-grid) > .orbix-category-tile {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop .orbix-category-card {
+    display: grid !important;
+    grid-template-columns: auto minmax(0,1fr) auto;
+    align-items: center;
+    gap: 16px;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    padding: clamp(11px,2vw,16px) !important;
+    color: var(--orbix-ink) !important;
+    text-decoration: none;
+}
+.orbix-category-media {
+    width: clamp(52px,7vw,78px);
+    height: clamp(52px,7vw,78px);
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: color-mix(in srgb,var(--orbix-glow) 72%,var(--orbix-row));
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop .orbix-category-media .cat-img {
+    position: static !important;
+    width: 75% !important;
+    height: 75% !important;
+    object-fit: contain !important;
+    border: 0 !important;
+    padding: 0 !important;
+}
+.orbix-category-title { font-weight: 850; font-size: clamp(14px,1.75vw,18px); overflow-wrap: anywhere; }
+.orbix-category-card > svg { width: 18px; height: 18px; color: var(--orbix-ink); }
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop .znx-products-grid:has(> .zl-shop-product-column) {
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,225px),1fr)) !important;
+}
+html[data-zonely-theme="Orbix"] body#zonely_body #zonely_content .orbix-shop .znx-products-grid:has(> .zl-shop-product-column:only-child) {
+    grid-template-columns: minmax(0,min(100%,420px)) !important;
+}
+@media (max-width: 767px) {
+    html[data-zonely-theme="Orbix"] body#zonely_body .orbix-shop-goals .orbix-goal-layout {
+        grid-template-columns: minmax(0,1fr);
+        gap: 13px;
+    }
+}

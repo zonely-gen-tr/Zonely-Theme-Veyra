@@ -1,0 +1,43 @@
+{
+  "id": "Veyra",
+  "name": "Veyra",
+  "version": "5.1.0",
+  "author": "Zonely",
+  "description": "Let wide gameplay images carry the news feed, with amber details and a narrow column for player rankings.",
+  "public": true,
+  "supports": {
+    "light": true,
+    "dark": true
+  },
+  "previewLight": "Assets/img/preview-light.png",
+  "previewDark": "Assets/img/preview-dark.png",
+  "category": "game",
+  "extends": "",
+  "base": false,
+  "role": "theme",
+  "storageMode": "standalone",
+  "assetMode": "php-static",
+  "localizedDescriptions": {
+    "cs_CZ": "Hřejivý vzhled.",
+    "de_DE": "Ein warmer Auftritt.",
+    "en_US": "Let wide gameplay images carry the news feed, with amber details and a narrow column for player rankings.",
+    "es_ES": "Una presencia cálida.",
+    "fr_FR": "Une présence chaleureuse.",
+    "hi_IN": "एक गर्मजोशी भरा अंदाज़।",
+    "hu_HU": "Meleg hangulat.",
+    "it_IT": "Una presenza calda.",
+    "ja_JP": "温かみのある佇まい。",
+    "nb_NO": "Et varmt uttrykk.",
+    "nl_NL": "Een warme uitstraling.",
+    "pl_PL": "Ciepły charakter.",
+    "pt_BR": "Uma presença acolhedora.",
+    "ro_RO": "O prezență caldă.",
+    "ru_RU": "Тёплый характер.",
+    "sv_SE": "Ett varmt uttryck.",
+    "tr_TR": "Sıcak bir duruş.",
+    "vi_VN": "Phong thái ấm áp.",
+    "zh_CN": "温暖的气质。"
+  },
+  "interiorFramework": "bootstrap",
+  "previewAccent": "#536e2a"
+}
